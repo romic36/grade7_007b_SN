@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Notes: The Power of Fonts & Images</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony Neutrals -->
+    <!-- Application Structure Plan: The application is designed as a single-page, top-down narrative experience that guides students through the concepts sequentially. It begins with an introduction, moves to interactive exploration of fonts and images, presents a practical "Design Fix-It" challenge, and concludes with key takeaways. This linear flow was chosen because it mirrors the natural progression of a lesson, making it intuitive for students to follow and reinforcing the material more effectively than a non-linear dashboard. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Font Types -> Goal: Compare/Inform -> Viz/Presentation: Interactive Tabs (HTML/CSS/JS) showing text rendered in the actual font style. -> Interaction: Click tabs to switch views. -> Justification: Allows direct, tangible comparison of font styles, which is more impactful than just describing them.
+        - Report Info: Image Principles -> Goal: Compare/Analyze -> Viz/Presentation: Side-by-side "Good vs. Bad" examples with toggles. -> Interaction: Click buttons to reveal explanations. -> Justification: Visual comparison is the clearest way to demonstrate abstract concepts like quality, placement, and relevance.
+        - Report Info: Practical Application -> Goal: Apply/Analyze -> Viz/Presentation: "Design Fix-It" challenge with interactive hotspots on a sample design. -> Interaction: Clicking a hotspot reveals a modal with a critique and suggestion. -> Justification: This gamified, hands-on activity solidifies learning by putting the student in the role of a designer.
+        - Library/Method: All interactions are powered by vanilla JavaScript. No charts are necessary.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FDFBF8; color: #4A4A4A; }
+        .font-serif { font-family: 'Lora', serif; }
+        .font-sans-serif { font-family: 'Roboto', sans-serif; }
+        .font-decorative { font-family: 'Playfair Display', serif; }
+        .accent-bg { background-color: #8B5CF6; }
+        .accent-text { color: #8B5CF6; }
+        .accent-border { border-color: #8B5CF6; }
+        .secondary-bg { background-color: #F3F4F6; }
+        .tab.active { background-color: #8B5CF6; color: white; }
+        .modal-overlay { transition: opacity 0.3s ease; }
+        .modal-content { transition: transform 0.3s ease; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="max-w-4xl mx-auto p-5 sm:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-5xl font-bold font-decorative accent-text mb-2">Design Detectives</h1>
+            <p class="text-lg text-gray-600">Your interactive guide to the power of fonts and images.</p>
+        </header>
+
+        <main class="space-y-16">
+
+            <section id="fonts">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-2">🔡 The Power of Fonts</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Fonts have personality! Choosing the right one helps deliver your message effectively. This section lets you see and feel the difference between the main font types. Click on each tab to explore.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <div class="flex justify-center border-b mb-6">
+                        <button class="tab active font-medium py-2 px-6 rounded-t-lg transition-colors" onclick="switchTab('font-tabs', 'serif')">Serif</button>
+                        <button class="tab font-medium py-2 px-6 rounded-t-lg transition-colors" onclick="switchTab('font-tabs', 'sans-serif')">Sans-Serif</button>
+                        <button class="tab font-medium py-2 px-6 rounded-t-lg transition-colors" onclick="switchTab('font-tabs', 'decorative')">Decorative</button>
+                    </div>
+                    <div id="font-tabs">
+                        <div id="serif" class="tab-content space-y-4">
+                            <p class="font-serif text-4xl text-center p-4">The quick brown fox jumps over the lazy dog.</p>
+                            <p class="text-gray-700"><strong class="accent-text">Best for:</strong> Books, formal documents, and long paragraphs. The small "feet" on the letters guide your eyes, making it easy to read for a long time.</p>
+                        </div>
+                        <div id="sans-serif" class="tab-content hidden space-y-4">
+                            <p class="font-sans-serif text-4xl text-center p-4">The quick brown fox jumps over the lazy dog.</p>
+                            <p class="text-gray-700"><strong class="accent-text">Best for:</strong> Headlines, titles, and websites. It looks clean and modern, perfect for grabbing attention on screens.</p>
+                        </div>
+                        <div id="decorative" class="tab-content hidden space-y-4">
+                            <p class="font-decorative text-4xl text-center p-4">The Quick Brown Fox Jumps Over The Lazy Dog.</p>
+                            <p class="text-gray-700"><strong class="accent-text">Best for:</strong> Special occasions like party invitations or logos. Use it sparingly to add personality and catch the eye!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="images">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-2">🖼️ The Story in an Image</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Images bring your design to life, but using them correctly is key. Explore the examples below to understand the difference between good and bad image choices in a design.</p>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold accent-text mb-4">1. Image Quality</h3>
+                        <div class="grid md:grid-cols-2 gap-4 items-center">
+                            <div>
+                                <img src="https://placehold.co/400x300/A855F6/FFFFFF?text=Good+Quality" class="rounded-lg w-full" alt="High quality image example">
+                                <p class="text-center font-semibold mt-2">Good: Clear & Sharp</p>
+                            </div>
+                            <div>
+                                <img src="https://placehold.co/400x300/E5E7EB/4A4A4A?text=Bad+Quality" class="rounded-lg w-full opacity-70" style="image-rendering: pixelated;" alt="Low quality image example">
+                                <p class="text-center font-semibold mt-2">Bad: Blurry & Pixelated</p>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-700">A high-quality image makes your work look professional. A blurry one suggests a lack of care.</p>
+                    </div>
+                     <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold accent-text mb-4">2. Relevance</h3>
+                        <div class="grid md:grid-cols-2 gap-4 items-center">
+                            <div>
+                                <img src="https://placehold.co/400x300/10B981/FFFFFF?text=Science+Fair+Poster%0A%0A[Relevant+Image]" class="rounded-lg w-full" alt="Relevant image example">
+                                <p class="text-center font-semibold mt-2">Good: Image matches the topic</p>
+                            </div>
+                            <div>
+                                <img src="https://placehold.co/400x300/EF4444/FFFFFF?text=Science+Fair+Poster%0A%0A[Irrelevant+Image]" class="rounded-lg w-full" alt="Irrelevant image example">
+                                <p class="text-center font-semibold mt-2">Bad: Image has no connection</p>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-700">The image must support your message. An unrelated picture will only confuse your audience.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="challenge">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-2">💡 Design Fix-It Challenge</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Now it's your turn to be the design detective! Below is a poster for a school event with a few design problems. Click on the numbered hotspots to identify the issues and see how to fix them.</p>
+                </div>
+                <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-lg">
+                    <div class="relative w-full max-w-lg mx-auto">
+                        <img src="https://placehold.co/600x800/FBBF24/854D0E?text=SCHOOL+BAKE+SALE" alt="Poorly designed poster" class="w-full h-auto rounded-lg">
+                        <button class="absolute w-8 h-8 flex items-center justify-center rounded-full accent-bg text-white font-bold text-lg shadow-xl" style="top: 20%; left: 15%;" onclick="showModal('Critique 1', 'This decorative font is hard to read from a distance. For a clear title, a bold Sans-Serif font would be much more effective.')">1</button>
+                        <button class="absolute w-8 h-8 flex items-center justify-center rounded-full accent-bg text-white font-bold text-lg shadow-xl" style="top: 50%; right: 20%;" onclick="showModal('Critique 2', 'This image of a cookie is low-quality and pixelated. Using a sharp, high-resolution photo would make the poster look more appealing and professional.')">2</button>
+                        <button class="absolute w-8 h-8 flex items-center justify-center rounded-full accent-bg text-white font-bold text-lg shadow-xl" style="bottom: 15%; left: 30%;" onclick="showModal('Critique 3', 'The text with details is placed right over a busy part of the image, making it difficult to read. It should be moved to a clear area with good contrast.')">3</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="takeaways" class="text-center secondary-bg p-8 rounded-2xl">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">Your Key Takeaways</h2>
+                <ul class="inline-block text-left list-disc list-inside space-y-2 text-lg">
+                    <li>Choose the right font for your message and audience.</li>
+                    <li>Use high-quality, relevant images that support your topic.</li>
+                    <li>Place all elements carefully to create a clean, balanced design.</li>
+                </ul>
+            </section>
+
+        </main>
+
+    </div>
+
+    <div id="modal" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden" onclick="closeModal()">
+        <div class="modal-content bg-white max-w-sm w-full p-6 rounded-2xl shadow-2xl" onclick="event.stopPropagation()">
+            <h3 id="modal-title" class="text-xl font-bold accent-text mb-4"></h3>
+            <p id="modal-body" class="text-gray-700"></p>
+            <button class="w-full mt-6 accent-bg text-white font-bold py-2 px-4 rounded-lg hover:opacity-90 transition-opacity" onclick="closeModal()">Got it!</button>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabContainerId, activeTabId) {
+            const tabContainer = document.getElementById(tabContainerId);
+            const tabs = tabContainer.previousElementSibling.querySelectorAll('.tab');
+            const contents = tabContainer.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.toLowerCase() === activeTabId) {
+                    tab.classList.add('active');
+                }
+            });
+
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                if (content.id === activeTabId) {
+                    content.classList.remove('hidden');
+                }
+            });
+        }
+
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        function showModal(title, body) {
+            modalTitle.textContent = title;
+            modalBody.textContent = body;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
